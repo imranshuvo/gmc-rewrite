@@ -1,0 +1,10 @@
+/.env
+config.php
+/logs/*.log
+/logs/progress.json
+/output/gmc_rewrite_results.csv
+/temp/
+/vendor/
+.DS_Store
+/.idea/
+/.vscode/

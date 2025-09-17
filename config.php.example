@@ -1,0 +1,57 @@
+<?php
+/**
+ * Example configuration (no secrets). Copy to config.php and fill in values.
+ */
+
+class Config
+{
+    const WOOCOMMERCE_URL = 'https://your-shop.example';
+    const WOOCOMMERCE_CONSUMER_KEY = 'YOUR_CONSUMER_KEY_HERE';
+    const WOOCOMMERCE_CONSUMER_SECRET = 'YOUR_CONSUMER_SECRET_HERE';
+
+    const AI_SERVICE = 'openai';
+
+    // Provide your OpenAI API key here when creating config.php
+    const OPENAI_API_KEY = 'YOUR_OPENAI_API_KEY_HERE';
+    const OPENAI_MODEL = 'gpt-4o';
+    const OPENAI_MAX_TOKENS = 8000;
+    const OPENAI_TEMPERATURE = 1.0;
+
+    const BATCH_SIZE = 1;
+    const WOOCOMMERCE_DELAY = 2;
+    const AI_DELAY = 3;
+    const MAX_RETRIES = 3;
+
+    const LOG_FILE = 'logs/gmc_rewrite.log';
+    const OUTPUT_FILE = 'output/gmc_rewrite_results.csv';
+    const PROGRESS_FILE = 'logs/progress.json';
+
+    const LOG_LEVELS = [
+        'DEBUG' => 0,
+        'INFO' => 1,
+        'WARNING' => 2,
+        'ERROR' => 3,
+        'CRITICAL' => 4
+    ];
+
+    const CURRENT_LOG_LEVEL = 'INFO';
+
+    const MAX_EXECUTION_TIME = 0;
+    const MEMORY_LIMIT = '5120M';
+
+    public static function init()
+    {
+        ini_set('max_execution_time', self::MAX_EXECUTION_TIME);
+        ini_set('memory_limit', self::MEMORY_LIMIT);
+        self::createDirectories();
+        // Note: config validation will fail until you replace placeholders in config.php
+    }
+
+    private static function createDirectories()
+    {
+        $directories = ['logs', 'output', 'temp'];
+        foreach ($directories as $dir) {
+            if (!file_exists($dir)) mkdir($dir, 0755, true);
+        }
+    }
+}
