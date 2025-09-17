@@ -1,0 +1,24 @@
+{
+    "name": "gmc/rewrite-system",
+    "description": "GMC Rewrite System for Google Merchant Center Compliance",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "automattic/woocommerce": "^3.0",
+        "openai-php/client": "^0.16",
+        "symfony/http-client": "^7.3",
+        "nyholm/psr7": "^1.8",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GMC\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}

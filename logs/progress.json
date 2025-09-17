@@ -1,0 +1,16 @@
+{
+    "timestamp": 1758138611,
+    "total_products": 144,
+    "processed": 17,
+    "remaining": 0,
+    "processed_count": 142,
+    "error_count": 2,
+    "session_id": "gmc_68caf9b81f2a13.23992117",
+    "start_time": 1758132664,
+    "last_updated": 1758138611,
+    "batch_start_index": 144,
+    "global_position": 144,
+    "batch_processed_successful": 17,
+    "batch_errors": 0,
+    "last_processed_product_id": "157942"
+}
