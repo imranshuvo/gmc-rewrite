@@ -43,7 +43,18 @@ $woo = new WooCommerceAPI();
 
 $outHeaders = ['Product ID', 'Product URL', 'Original Title', 'Rewritten Title', 'Original Description', 'Rewritten Description'];
 
-$tmp = $outputFile . '.tmp';
+$outDir = dirname($outputFile) ?: '.';
+if (!is_dir($outDir)) {
+    mkdir($outDir, 0755, true);
+}
+
+// Create a temp file in the same directory to ensure atomic rename works
+$tmp = tempnam($outDir, basename($outputFile) . '.tmp.');
+if ($tmp === false) {
+    echo "Failed to create temporary file in $outDir\n";
+    exit(1);
+}
+
 $hout = fopen($tmp, 'w');
 fputcsv($hout, $outHeaders);
 
