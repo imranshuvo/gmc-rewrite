@@ -1,10 +1,19 @@
+# Ignore environment and config secrets
 /.env
 config.php
+
+# Logs and progress
 /logs/*.log
 /logs/progress.json
-/output/gmc_rewrite_results.csv
+
+# Ignore all generated outputs and temporary files
+/output/
 /temp/
+
+# Composer and vendor
 /vendor/
+
+# IDE and system files
 .DS_Store
 /.idea/
 /.vscode/
